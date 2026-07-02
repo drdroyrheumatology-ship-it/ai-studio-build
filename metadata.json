@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Copy of Dr. Debaditya Roy",
+  "description": "Professional portfolio of Dr. Debaditya Roy, a Gold Medalist Rheumatologist specializing in clinical immunology and autoimmune disorders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

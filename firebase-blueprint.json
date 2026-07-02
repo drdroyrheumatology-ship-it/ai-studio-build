@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "CmsConfig": {
+      "title": "CmsConfig",
+      "description": "The dynamic CMS configuration for Dr. Debaditya Roy's portfolio.",
+      "type": "object",
+      "properties": {
+        "heroTitle": { "type": "string" },
+        "heroSubtitle": { "type": "string" },
+        "qualifications": { "type": "array" },
+        "skillsList": { "type": "array" },
+        "publicationsList": { "type": "array" }
+      }
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Patient consultation appointment request.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "type": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "phone", "date", "time", "type", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/cms_configs/main": {
+      "schema": "CmsConfig",
+      "description": "Single document holding Dr. Roy's portfolio CMS configuration."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": "Appointment",
+      "description": "Patient consultation appointment list."
+    }
+  }
+}
